@@ -3,6 +3,8 @@
 
 #define NULL                  (0x0UL);
 
+#define RESET                 (0x00000000UL);
+
 /**
   The base (starting) address for flash memory
 */
@@ -68,9 +70,15 @@
     GPIO_F_DIR_REG |= GPIO_PIN_1 // sets direction of pin 1 on gpio port F to output
     GPIO_F_DEN_REG |= GPIO_PIN_1 // sets digital enable to true for gpio port F.
 */
-#define GPIO_PIN_1    (1ul << 1)
-#define GPIO_PIN_2    (1ul << 2)
-#define GPIO_PIN_3    (1ul << 3)
+#define GPIO_PIN_1_OUT    (1ul << 1)
+#define GPIO_PIN_2_OUT    (1ul << 2)
+#define GPIO_PIN_3_OUT    (1ul << 3)
+
+#define GPIO_PIN_1_IN     (0ul << 1)
+#define GPIO_PIN_2_IN     (0ul << 2)
+#define GPIO_PIN_3_IN     (0ul << 3)
+
+
 
 /**
   SysTick Control and Status Register

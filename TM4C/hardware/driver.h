@@ -10,7 +10,7 @@ int GPIOPortClockEnabled(volatile uint32_t* GPIORegPtr, uint32_t PortClockBitMas
 
 void Delay(int ms);
 
-void InitializePortF();
+void InitializePortFClock();
 void EnablePortFLED();
 
 #endif // DRIVER_H

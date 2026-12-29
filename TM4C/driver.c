@@ -22,19 +22,15 @@ void Delay(int ms) {
   for (int i = 0; i < ms*1000; i++);
 }
 
-void InitializePortF() {
-// get the gpio clock register.
+void InitializePortFClock() {
   volatile uint32_t* RCGCGPIO = GetRegisterPtr(GPIO_CLOCK_BASE + GPIO_CLOCK_OFFSET);
   EnableGPIOPortClock(RCGCGPIO, GPIO_PORTF_CLOCK_BITMASK);
 }
 
-void EnablePortFLED() {
+void EnablePortFLEDPins() {
+  volatile uint32_t* RCGCGPIO = GetRegisterPtr(GPIO_CLOCK_BASE + GPIO_CLOCK_OFFSET);
   if (GPIOPortClockEnabled(RCGCGPIO, GPIO_PORTF_CLOCK_BITMASK)) {
-    PortFClockEnabled = 1;
     
-    // Get port F register
-    GPIO_PortFDataRegPtr = GetRegisterPtr(GPIO_PORTF_BASE_APB + 0x038U);
-
     // get direction and digital enabled registers
     volatile uint32_t* GPIO_PortFDirRegPtr = GetRegisterPtr(GPIO_PORTF_DIR);
     volatile uint32_t* GPIO_PortFDenRegPtr = GetRegisterPtr(GPIO_PORTF_DEN);
